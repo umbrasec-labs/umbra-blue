@@ -45,6 +45,8 @@ The bread-and-butter detection: a successful `Consent to application` where the 
 // high-severity branch (tenant-wide grant). modifiedProperties newValue
 // arrives JSON-quoted, so the value is de-quoted below before comparison.
 // Validate modifiedProperties field names against your own tenant before alerting.
+// Limitation: only the scopes listed below are matched. Consent to another
+// sensitive scope, such as Files.Read.All or Contacts.Read, returns nothing.
 AuditLogs
 | where OperationName == "Consent to application"
 | where Result == "success"
@@ -78,6 +80,8 @@ The single highest-fidelity moment is the API write that creates the grant. A `P
 // Tuning: your own admins legitimately create grants during app onboarding.
 // Scope this to actors outside your identity/app-admin roles, or correlate
 // the source IP against known administrative networks.
+// Limitation: this reads new grants only. A PATCH that adds scopes to an existing
+// grant, which Graph answers with 204, returns nothing.
 MicrosoftGraphActivityLogs
 | where RequestMethod == "POST"
 | where RequestUri has "oauth2PermissionGrants"
@@ -99,6 +103,8 @@ The Midnight Blizzard variant did not stop at delegated consent - it assigned an
 // Tuning: high-value app roles to flag by name include full_access_as_app
 // (Exchange), Mail.ReadWrite, and any *.ReadWrite.All. These should be rare,
 // deliberate, and reconciled against a change ticket.
+// Limitation: only the two activities below are read. An app role given to a group is
+// logged as "Add app role assignment to group" and returns nothing.
 AuditLogs
 | where OperationName in ("Add app role assignment to service principal",
                           "Add app role assignment grant to user")
