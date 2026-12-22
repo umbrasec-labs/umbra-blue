@@ -52,12 +52,14 @@ description: >
     A Kerberos TGS (Event 4769) was issued using RC4-HMAC encryption.
     In AES-capable domains this is a common indicator of Kerberoasting,
     where tooling downgrades to RC4 to ease offline cracking.
+    Limitation: this sees RC4 only. An attacker who asks for AES tickets
+    (0x11 or 0x12) and cracks a weak password from those does not match.
 references:
     - https://attack.mitre.org/techniques/T1558/003/
     - https://umbrasec.dev/research/detecting-kerberoasting.html
 author: UMBRASEC
 date: 2026-06-10
-modified: 2026-10-25
+modified: 2026-12-22
 tags:
     - attack.credential-access
     - attack.t1558.003
@@ -163,12 +165,14 @@ description: >
     A Kerberos service ticket (4769) was requested for a decoy service
     account that no legitimate workload uses. Any hit is high-confidence
     evidence of SPN enumeration / Kerberoasting.
+    Limitation: an attacker who asks for tickets to other accounts and never
+    touches the decoy does not match.
 references:
     - https://attack.mitre.org/techniques/T1558/003/
     - https://umbrasec.dev/research/detecting-kerberoasting.html
 author: UMBRASEC
 date: 2026-06-10
-modified: 2026-10-25
+modified: 2026-12-22
 tags:
     - attack.credential-access
     - attack.t1558.003

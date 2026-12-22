@@ -118,6 +118,9 @@ description: >
     N-central intrusions, where a service named Cloudflared was registered on
     managed endpoints specifically to hold access after N-central credentials
     were revoked.
+    Limitation: this reads new service installs only. A tunnel started as a
+    plain process or a scheduled task creates no service, and a service with
+    cloudflared in neither its name nor its path does not match.
 references:
     - https://attack.mitre.org/techniques/T1543/003/
     - https://attack.mitre.org/techniques/T1572/
@@ -125,6 +128,7 @@ references:
     - https://umbrasec.dev/research/n-able-ncentral-msp-supply-chain.html
 author: UMBRASEC
 date: 2026-08-12
+modified: 2026-12-22
 tags:
     - attack.persistence
     - attack.t1543.003

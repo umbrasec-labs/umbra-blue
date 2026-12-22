@@ -52,13 +52,16 @@ description: >
     command on the proxy host. Sensors often report the resolved binary, so
     the rule also lists versioned interpreter names, the Debian/Ubuntu names
     nc resolves to, and busybox, which is /bin/sh on Alpine and Wolfi images.
+    Limitation: only the listed child programs match. A command that starts
+    another program, such as perl, a second python or a renamed copy of a
+    listed tool, does not.
 references:
     - https://nvd.nist.gov/vuln/detail/CVE-2026-42271
     - https://github.com/BerriAI/litellm/security/advisories/GHSA-v4p8-mg3p-g94g
     - https://umbrasec.dev/research/detecting-litellm-command-injection.html
 author: UMBRASEC
 date: 2026-06-13
-modified: 2026-10-25
+modified: 2026-12-22
 tags:
     - attack.initial-access
     - attack.t1190
@@ -124,12 +127,15 @@ description: >
     admin-only preview feature, so requests - especially from untrusted
     sources - warrant review. Chained with CVE-2026-48710 (Starlette
     BadHost) the path becomes unauthenticated RCE.
+    Limitation: this needs a log that records both the method and the path.
+    A request logged with only one of them does not match.
 references:
     - https://nvd.nist.gov/vuln/detail/CVE-2026-42271
     - https://github.com/BerriAI/litellm/security/advisories/GHSA-v4p8-mg3p-g94g
     - https://umbrasec.dev/research/detecting-litellm-command-injection.html
 author: UMBRASEC
 date: 2026-06-13
+modified: 2026-12-22
 tags:
     - attack.initial-access
     - attack.t1190
@@ -244,12 +250,16 @@ description: >
     directory is present (Git for Windows, MSYS2) it is written once
     exfiltration succeeds, so it is matched too. The sitecustomize.py
     second-stage loader only runs on Linux and macOS.
+    Limitation: the hook files are matched only in a folder named
+    site-packages. A copy unpacked anywhere else, for example with pip's
+    --target option, does not match on them.
 references:
     - https://docs.litellm.ai/blog/security-incident-oct-21-2026
     - https://www.wiz.io/blog/litellm-compromised-steals-credentials
     - https://www.stepsecurity.io/blog/litellm-1-107-0-compromised-pypi-backdoored-wheels-credential-stealer
 author: UMBRASEC
 date: 2026-10-23
+modified: 2026-12-22
 tags:
     - attack.initial-access
     - attack.t1195.002
